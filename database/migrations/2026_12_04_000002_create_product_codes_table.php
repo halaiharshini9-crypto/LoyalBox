@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration;use Illuminate\Database\Schema\Blueprint;use Illuminate\Support\Facades\Schema;
+return new class extends Migration {public function up():void{Schema::create('product_codes',function(Blueprint $t){$t->id();$t->foreignId('product_id')->constrained()->cascadeOnDelete();$t->char('code_hash',64)->unique();$t->string('code_last_four',4);$t->string('status')->default('unused')->index();$t->foreignId('generated_by')->nullable()->constrained('users')->nullOnDelete();$t->foreignId('redeemed_by')->nullable()->constrained('users')->nullOnDelete();$t->timestamp('redeemed_at')->nullable();$t->timestamps();});}public function down():void{Schema::dropIfExists('product_codes');}};

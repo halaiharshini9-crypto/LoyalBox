@@ -1,0 +1,4 @@
+@extends('layouts.app') @section('title','QR code manager') @section('content')
+<div class="page-heading"><div><h1>QR code manager</h1><p>Monitor unique product codes and redemption status.</p></div><a class="btn" href="{{ route('admin.products') }}">Generate codes from products</a></div>
+<section class="box table-box"><div class="table-scroll"><table><thead><tr><th>CODE ID</th><th>PRODUCT</th><th>LAST FOUR</th><th>STATUS</th><th>REDEEMED AT</th></tr></thead><tbody>@forelse($codes as $c)<tr><td>#{{ $c->id }}</td><td>{{ $c->product->name }}</td><td>••••{{ $c->code_last_four }}</td><td><span class="tag {{ $c->status==='redeemed'?'tag-muted':'' }}">{{ ucfirst($c->status) }}</span></td><td>{{ $c->redeemed_at?->format('d M Y, h:i A')??'—' }}</td></tr>@empty<tr><td colspan="5" class="empty">No codes generated yet.</td></tr>@endforelse</tbody></table></div>{{ $codes->links() }}</section>
+@endsection
